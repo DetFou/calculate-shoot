@@ -1,5 +1,6 @@
 window.onload = function() {
     initTabs();
+    console.log("window.onload");
     shotPage = new ShotPage();
     matrixPage = new MatrixPage();
     calculatorPage = new CalculatorPage();
