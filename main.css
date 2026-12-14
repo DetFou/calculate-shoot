@@ -695,16 +695,19 @@ input[type="text"], input[type="number"] {
 
 
 #calculator {
+  --calculator-blue: #4a90e2;
   background: #ffffff;
   padding: 25px;
   border-radius: 15px;
   box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-  border: 3px solid #4a90e2;
-  width: 420px;
+  border: 3px solid var(--calculator-blue);
+  box-sizing: border-box;
+  width: min(100%, 476px);
   display: block;
 }
 
 #calculator-input {
+  box-sizing: border-box;
   width: 100%;
   height: 48px;
   margin-bottom: 15px;
@@ -713,6 +716,19 @@ input[type="text"], input[type="number"] {
   text-align: right;
   border: 1px solid #ccc;
   border-radius: 6px;
+  background-color: #385b46;
+  color: #fff;
+  opacity: 1;
+}
+
+#calculator-input.calculator-display-blue {
+  background-color: var(--calculator-blue);
+  color: #102235;
+}
+
+#calculator-input::placeholder {
+  color: currentColor;
+  opacity: 0.9;
 }
 
 #calculator > div {
@@ -725,6 +741,7 @@ input[type="text"], input[type="number"] {
 .calculator-number,
 .calculator-operand,
 .calculator-operand-inter,
+.calculator-action,
 .calculator-clear,
 .calculator-calculate {
   height: 48px;         
@@ -747,6 +764,7 @@ input[type="text"], input[type="number"] {
 .calculator-number:hover,
 .calculator-operand:hover,
 .calculator-operand-inter:hover,
+.calculator-action:hover,
 .calculator-clear:hover,
 .calculator-calculate:hover {
   background: #357abd;

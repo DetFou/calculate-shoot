@@ -177,10 +177,13 @@
         <button class="calculator-number">8</button>
         <button class="calculator-number">9</button>
         <button class="calculator-number">0</button>
+        <button class="calculator-number">000</button>
       </div>
-      <div>   <!-- очитска и смена знака -->
+      <div>   <!-- очистка, удаление цифры и смена знака -->
         <button class="calculator-clear">C</button>
+        <button class="calculator-action calculator-backspace" aria-label="Удалить последнюю цифру">⌫</button>
         <button class="calculator-operand-inter" data-operand="switch">+/-</button>
+        <button class="calculator-action calculator-display-color" aria-pressed="false">Цвет дисплея</button>
       </div>
       <div>   <!-- операторы с двумя переменными -->
         <button class="calculator-operand" data-operand="add">+</button>
@@ -190,6 +193,8 @@
         <button class="calculator-operand" data-operand="degree">^</button>
         <!-- операторы с однйо переменной -->
         <button class="calculator-operand-inter" data-operand="sqrt">sqrt</button>
+        <button class="calculator-operand-inter" data-operand="square">x²</button>
+        <button class="calculator-operand-inter" data-operand="percent">%</button>
         <button class="calculator-operand-inter" data-operand="factorial">!</button>
         <button class="calculator-operand-inter" data-operand="module">|a|</button>
         <button class="calculator-operand-inter" data-operand="dot">.</button>

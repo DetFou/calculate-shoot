@@ -25,8 +25,7 @@ function CalculatorPage() {
     }
 
     function operandHandler(event) {
-        calculator.setA(input.value);
-        calculator.setOperand(event.target.dataset.operand);
+        calculator.selectOperand(event.currentTarget.dataset.operand, input.value);
         input.value = '';
     }
 
@@ -43,8 +42,17 @@ function CalculatorPage() {
     }
 
     function calculateHandler() {
-        calculator.setB(input.value);
-        input.value = calculator.calculateBinary();
+        input.value = calculator.calculateResult(input.value);
+    }
+
+    function backspaceHandler() {
+        const value = input.value.slice(0, -1);
+        input.value = value === '-' ? '' : value;
+    }
+
+    function displayColorHandler(event) {
+        const blue = input.classList.toggle('calculator-display-blue');
+        event.currentTarget.setAttribute('aria-pressed', String(blue));
     }
 
     this.init = function() {
@@ -55,6 +63,10 @@ function CalculatorPage() {
 
         document.querySelector('.calculator-clear')
             .addEventListener('click', clearHandler);
+        document.querySelector('.calculator-backspace')
+            .addEventListener('click', backspaceHandler);
+        document.querySelector('.calculator-display-color')
+            .addEventListener('click', displayColorHandler);
 
         const operandButtons = document.querySelectorAll('.calculator-operand');
         for (let i = 0; i < operandButtons.length; i++) {

@@ -1,6 +1,5 @@
 function Calculator() {
     let a = 0;
-    let b = 0;
     let operand = null;
 
     function factorial(n) {
@@ -13,24 +12,11 @@ function Calculator() {
 
     this.clear = function() {
         a = 0;
-        b = 0;
         operand = null;
         return '';
     };
 
-    this.setA = function(value) {
-        a = Number(value);
-    };
-
-    this.setB = function(value) {
-        b = Number(value);
-    };
-
-    this.setOperand = function(value) {
-        operand = value;
-    };
-
-    this.calculateBinary = function() {
+    function calculateBinary(b) {
         switch (operand) {
             case 'add': return a + b;
             case 'sub': return a - b;
@@ -39,6 +25,22 @@ function Calculator() {
             case 'degree': return Math.pow(a, b);
             default: return b;
         }
+    }
+
+    this.selectOperand = function(operation, value) {
+        // Сначала посчитать предыдущую операцию, если уже введено второе число
+        if (value !== '') {
+            a = calculateBinary(Number(value));
+        }
+        operand = operation;
+    };
+
+    this.calculateResult = function(value) {
+        if (value !== '') {
+            a = calculateBinary(Number(value));
+        }
+        operand = null;
+        return a;
     };
 
     this.calculateUnary = function(operation, value) {
@@ -46,6 +48,8 @@ function Calculator() {
 
         switch (operation) {
             case 'sqrt': return Math.sqrt(d);
+            case 'square': return d ** 2;
+            case 'percent': return d / 100;
             case 'factorial': return factorial(d);
             case 'cos': return Math.cos(d);
             case 'sin': return Math.sin(d);
