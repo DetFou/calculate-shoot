@@ -36,7 +36,6 @@ body {
   background: white;
 }
 
-.tab:hover,
 .graph-function:hover {
   background-color: #75c004;
   transform: scale(1.05);
@@ -44,6 +43,23 @@ body {
 
 .active {
   background-color: rgb(12, 214, 5);
+}
+
+.tab {
+  border-color: #d3ddce;
+  background-color: #f5f7f2;
+  color: #263d2e;
+}
+
+.tab:hover {
+  border-color: #a7bba2;
+  background-color: #e4ecdf;
+}
+
+.tab.active {
+  border-color: #385b46;
+  background-color: #385b46;
+  color: #fff;
 }
 
 /* график 2D и кнопки функций */
@@ -343,54 +359,176 @@ body {
 
 /* Эссе */
 
-.card {
-  background-color: #ffffff;
-  width: 100%;
-  max-width: 600px;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-  text-align: center;
-  border: 3px solid #4a90e2;
-  margin: 20px 0;
+#esse {
+  --guide-ink: #203529;
+  --guide-paper: #f6f7ee;
+  --guide-line: #d7dfcd;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 32px);
+  max-width: 980px;
+  color: var(--guide-ink);
 }
 
-.name {
-  font-size: 1.8em;
+.guide-header {
+  padding: clamp(24px, 7vw, 68px);
+  border: 1px solid var(--guide-line);
+  border-radius: 20px;
+  background: linear-gradient(120deg, #f8f9ef, #e6edda);
+}
+
+.guide-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 7vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.guide-header p {
+  max-width: 52ch;
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* меню с якорями под вкладками */
+
+.guide-nav {
+  position: sticky;
+  top: var(--guide-top, 0px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--guide-line);
+  border-radius: 12px;
+  background: var(--guide-paper);
+}
+
+.guide-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: inherit;
   font-weight: 700;
-  margin-bottom: 10px;
-  color: #333333;
-}
-
-.description {
-  font-size: 1em;
-  color: #555555;
-  margin-bottom: 20px;
-}
-
-.contact-button {
-  display: inline-block;
-  padding: 12px 25px;
-  font-size: 1em;
-  color: #ffffff;
-  background-color: #4a90e2;
-  border: none;
-  border-radius: 160px;
   text-decoration: none;
-  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.contact-button:hover {
-  background-color: #357ab8;
-  transform: scale(1.05);
+.guide-nav a:hover,
+.guide-nav a:focus-visible {
+  background: #e2ebd6;
+  text-decoration: underline;
 }
 
-.avatar {
-  width: 150px;
-  height: 150px;
-  border-radius: 10px;
+/* сетка с примерами */
+
+.guide-section {
+  scroll-margin-top: calc(var(--guide-top, 0px) + var(--guide-nav-height, 0px) + 14px);
+}
+
+.guide-section h2,
+.guide-card h3 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.guide-section h2 {
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.guide-math-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--guide-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.guide-card h3 {
+  font-size: 19px;
+}
+
+.guide-card p {
+  margin: 10px 0 18px;
+  line-height: 1.55;
+}
+
+.guide-open {
+  margin-top: auto;
+  padding: 10px 14px;
+  border: 1px solid #2f5638;
+  border-radius: 8px;
+  background: #2f5638;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.guide-open:hover {
+  background: #203d27;
+}
+
+.guide-target,
+.guide-lighthouse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  background: var(--guide-paper);
+}
+
+.guide-target-preview,
+.guide-lighthouse img {
+  justify-self: center;
+  width: min(100%, 176px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.guide-target-preview {
+  border-radius: 50%;
+  background: radial-gradient(circle, #294a34 0 9%, #e0ead3 9% 23%, #41674a 23% 34%,
+      #e0ead3 34% 48%, #41674a 48% 59%, #e0ead3 59% 69%, #41674a 69%);
+}
+
+.guide-footer,
+.guide-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.guide-footer {
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid var(--guide-line);
+}
+
+.guide-footer a {
+  color: #2f5638;
+}
+
+.guide-author img {
+  border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 20px;
+}
+
+@media (min-width: 600px) {
+  .guide-target,
+  .guide-lighthouse {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 30%);
+  }
 }
 
 /* выстрелы */
@@ -398,12 +536,49 @@ body {
 .shot {
   border: 3px solid greenyellow;
   border-radius: 15px;
-  padding: 40px;
+  padding: clamp(14px, 5vw, 40px);
   width: 100%;
   max-width: 600px;
   text-align: center;
   margin: 20px 0;
   background: white;
+  box-sizing: border-box;
+}
+
+/* условия попадания */
+
+.shot-rules {
+  margin-top: 24px;
+  text-align: left;
+  color: #263d2e;
+}
+
+.shot-rules h2 {
+  font-size: 1.3rem;
+}
+
+.shot-rules p {
+  line-height: 1.5;
+}
+
+.shot-rules table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.shot-rules th,
+.shot-rules td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #d3ddce;
+}
+
+.shot-rules thead {
+  background: #e4ecdf;
+}
+
+.shot-rules :is(th, td):last-child {
+  text-align: center;
 }
 
 .manual, .random {

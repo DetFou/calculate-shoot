@@ -33,14 +33,67 @@
 
   <div class="contents"> <!-- контенты -->
 
-    <div id="esse" class="content">    <!-- блок с эссе -->
-      <div class="card">
-        <img src="https://sun9-86.userapi.com/s/v1/ig2/hiLiQZKzhxTnB51hg00OiyyBDKDtQkH6qs2_OVWxPE2rYw8ERYwSFbSePSXkC5S_7yK-x1gWUr-fuxUdc89GDwvd.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&cs=1920x0" alt="Аватар" class="avatar">
-        <div class="name">Минликаев Глеб</div>
-        <div class="description">sayigfiasygfyiasfg</div>
-        <a href="https://t.me/king_of_puncakes" class="contact-button">Написать мне</a>
-      </div>
-    </div>
+    <!-- блок с гидом -->
+    <section id="esse" class="content" aria-labelledby="guide-title">
+      <header class="guide-header">
+        <h1 id="guide-title">Гид по сайту</h1>
+        <p>Построй график, проверь меткость на виртуальной мишени или зажги маяк. В каждом разделе есть короткий пример, с которого можно начать.</p>
+      </header>
+
+      <!-- переходы к разделам гида -->
+      <nav class="guide-nav" aria-label="Разделы гида">
+        <a href="#guide-math">Математика</a>
+        <a href="#guide-target">Мишени</a>
+        <a href="#guide-lighthouse">Маяк</a>
+      </nav>
+
+      <section id="guide-math" class="guide-section" aria-labelledby="guide-math-title">
+        <h2 id="guide-math-title">Математика</h2>
+        <div class="guide-math-grid">
+          <article class="guide-card">
+            <h3>Матрицы</h3>
+            <p>Введи размер <strong>4</strong> и выбери обменную матрицу. Единицы появятся на побочной диагонали.</p>
+            <button type="button" class="guide-open" data-open-tab="matrixCalculator">Открыть матрицы</button>
+          </article>
+          <article class="guide-card">
+            <h3>Калькулятор</h3>
+            <p>Нажми <strong>2 → ^ → 3 → =</strong>, чтобы возвести двойку в куб и получить 8.</p>
+            <button type="button" class="guide-open" data-open-tab="calculator">Открыть калькулятор</button>
+          </article>
+          <article class="guide-card">
+            <h3>Графика 2D</h3>
+            <p>Переключись с <strong>sin</strong> на <strong>tg</strong> и посмотри, где у графика тангенса появляются разрывы.</p>
+            <button type="button" class="guide-open" data-open-tab="graph2D">Открыть график</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="guide-target" class="guide-section guide-card guide-target" aria-labelledby="guide-target-title">
+        <div>
+          <h2 id="guide-target-title">Мишени</h2>
+          <p>Включи ручной режим, задай радиус <strong>2</strong> и координаты <strong>X = 0, Y = 0</strong>. За центр виртуальной мишени начисляется 10 очков. В случайном режиме можно проверить сразу серию попаданий.</p>
+          <button type="button" class="guide-open" data-open-tab="target">Открыть мишени</button>
+        </div>
+        <div class="guide-target-preview" aria-hidden="true"></div>
+      </section>
+
+      <section id="guide-lighthouse" class="guide-section guide-card guide-lighthouse" aria-labelledby="guide-lighthouse-title">
+        <div>
+          <h2 id="guide-lighthouse-title">Маяк</h2>
+          <p>Нажми <strong>Hello, World!</strong>, чтобы зажечь маяк и услышать мелодию. Затем выбери другой сезон и снова нажми на заголовок, чтобы увидеть новое поздравление и запустить другой трек.</p>
+          <button type="button" class="guide-open" data-open-tab="lighthouse">Открыть маяк</button>
+        </div>
+        <img src="img/planet/autumn.webp" width="480" height="480" loading="lazy" alt="Осеннее побережье на закате">
+      </section>
+
+      <footer class="guide-footer">
+        <div class="guide-author">
+          <img src="https://sun9-86.userapi.com/s/v1/ig2/hiLiQZKzhxTnB51hg00OiyyBDKDtQkH6qs2_OVWxPE2rYw8ERYwSFbSePSXkC5S_7yK-x1gWUr-fuxUdc89GDwvd.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&cs=1920x0" alt="" width="44" height="44" loading="lazy">
+          <span>Минликаев Глеб</span>
+        </div>
+        <a href="https://t.me/king_of_puncakes">Написать в Telegram</a>
+      </footer>
+    </section>
 
     <!-- блок с мишенями -->
     <div id="target" class="content hide">   <!-- блок с выстрелами -->
@@ -61,7 +114,7 @@
             <input id="count" placeholder="Количество выстрелов">
           </div>
           <div>
-            <input id="inputR" placeholder="Введи радиус мешени">
+            <input id="inputR" placeholder="Введи радиус мишени">
           </div>
           <button id="shotButton">Выстрел</button>
           <div class = 'result'>
@@ -72,7 +125,23 @@
               <button id="resetScore">Очистить</button>
             </div>
           </div>
-        </div >
+          <!-- условия попадания в фигуры -->
+          <section class="shot-rules" aria-labelledby="shot-rules-title">
+            <table aria-labelledby="shot-rules-title">
+              <thead>
+                <tr><th scope="col">Фигура</th><th scope="col">Условие</th><th scope="col">Очки</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Центр</th><td><code>x = 0, y = 0</code></td><td>10</td></tr>
+                <tr><th scope="row">Звезда</th><td><code>|y| &lt; r / (|x| + a) − b</code></td><td>4</td></tr>
+                <tr><th scope="row">Ромб</th><td><code>|x| + |y| &lt; r</code></td><td>3</td></tr>
+                <tr><th scope="row">Круг</th><td><code>√(x² + y²) &lt; r</code></td><td>2</td></tr>
+                <tr><th scope="row">Квадрат</th><td><code>|x| &lt; r</code> и <code>|y| &lt; r</code></td><td>1</td></tr>
+                <tr><th scope="row">Промах</th><td>Ни одно условие выше не выполнено</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
       </div>
 
     <!-- блок с видами матриц -->
