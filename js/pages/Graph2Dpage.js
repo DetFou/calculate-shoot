@@ -12,6 +12,7 @@ function Graph2DPage() {
         WIN
     });
 
+    // функции для построения графика
     functions = {
         sin: { evaluate: Math.sin },
         cos: { evaluate: Math.cos },
@@ -26,6 +27,7 @@ function Graph2DPage() {
         for (let i = 0; i < steps; i++) {
             const x1 = LEFT + i * WIDTH / steps;
             const x2 = LEFT + (i + 1) * WIDTH / steps;
+            // Не соединять ветви tg и cotg через асимптоту
             if (firstAsymptote !== undefined) {
                 const branch1 = Math.floor((x1 - firstAsymptote) / Math.PI);
                 const branch2 = Math.floor((x2 - firstAsymptote) / Math.PI);
@@ -99,7 +101,7 @@ function Graph2DPage() {
         printFunction(functions[name]);
     }
 
-    function selectFunction(event) {
+    function selectFunction(event) {     // Переключить функцию и перерисовать график
         const selected = event.currentTarget;
         for (const button of buttons) {
             const active = button === selected;

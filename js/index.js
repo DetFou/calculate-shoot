@@ -10,4 +10,5 @@ window.onload = function() {
     matrixPage.init();
     calculatorPage.init();
     graph2DPage.init();
+    new LighthousePage().init();
 }

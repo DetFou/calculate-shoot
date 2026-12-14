@@ -13,6 +13,7 @@ body {
 .tabs {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
   text-align: center;
   width: 100%;
@@ -44,6 +45,8 @@ body {
 .active {
   background-color: rgb(12, 214, 5);
 }
+
+/* график 2D и кнопки функций */
 
 #graph2D {
   flex-direction: column;
@@ -83,6 +86,259 @@ body {
   display: flex;
   justify-content: center;
   margin: 20px 0;
+}
+
+/* маяк */
+
+#lighthouse {
+  --lighthouse-accent: #abdfff;
+  --lighthouse-glow: #173a59;
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 760px;
+  padding: clamp(18px, 4vw, 36px);
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--lighthouse-glow), #070c18 78%);
+}
+
+#lighthouse[data-season="spring"] {
+  --lighthouse-accent: #c1f3bb;
+  --lighthouse-glow: #204837;
+}
+
+#lighthouse[data-season="summer"] {
+  --lighthouse-accent: #99eee0;
+  --lighthouse-glow: #124957;
+}
+
+#lighthouse[data-season="autumn"] {
+  --lighthouse-accent: #ffcd92;
+  --lighthouse-glow: #50332d;
+}
+
+.lighthouse-season,
+.lighthouse-music-error {
+  margin: 0;
+  text-align: center;
+  color: var(--lighthouse-accent);
+}
+
+.lighthouse-season {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+.lighthouse-scene {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  aspect-ratio: 16 / 9;
+  margin-block: 12px 18px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #ffffff50;
+  border-radius: 16px;
+  background: var(--lighthouse-glow);
+}
+
+.lighthouse-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.22);
+}
+
+.lighthouse-scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #07172688, transparent 38%, transparent 58%, #071726b3);
+  content: '';
+  pointer-events: none;
+}
+
+.lighthouse-cliff {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 65%;
+  height: 30%;
+  background:
+    linear-gradient(156deg, #789078 8%, #39594f 32%, transparent 33%),
+    linear-gradient(122deg, #526573, #283641 54%, #0c202a);
+  clip-path: polygon(0 20%, 14% 25%, 28% 8%, 44% 15%, 57% 29%, 63% 51%, 77% 66%, 100% 100%, 0 100%);
+}
+
+.lighthouse-tower {
+  position: absolute;
+  bottom: 23%;
+  left: 18%;
+  width: clamp(54px, 13%, 94px);
+  height: 60%;
+}
+
+.lighthouse-shaft {
+  position: absolute;
+  inset: 25% 0 0;
+  background:
+    linear-gradient(90deg, #0b1c3380, transparent 42%, #08172d44 74%, #09182e88),
+    repeating-linear-gradient(169deg, #eadfc5 0 24%, #a73735 24% 43%);
+  clip-path: polygon(24% 0, 76% 0, 97% 100%, 3% 100%);
+}
+
+.lighthouse-shaft::after {
+  position: absolute;
+  inset: auto 39% 0;
+  height: 22%;
+  border-radius: 8px 8px 0 0;
+  background: #233344;
+  content: '';
+}
+
+.lighthouse-lantern {
+  position: absolute;
+  z-index: 1;
+  inset: 11% 22% auto;
+  height: 15%;
+  box-sizing: border-box;
+  border: 3px solid #2c2932;
+  border-bottom-width: 5px;
+  background: repeating-linear-gradient(90deg, #304750 0 27%, #263242 27% 35%);
+}
+
+.lighthouse-lantern::before {
+  position: absolute;
+  inset: -85% -25% auto;
+  height: 85%;
+  background: #692f39;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: '';
+}
+
+/* луч маяка */
+
+.lighthouse-beam {
+  position: absolute;
+  z-index: 1;
+  top: 17%;
+  left: 50%;
+  width: 720px;
+  height: 130px;
+  background: linear-gradient(90deg, #fff4bcdd, #ffdb7560 55%, transparent);
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  transform: translateY(-50%) rotate(-7deg);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.lighthouse-scene.lit .lighthouse-lantern {
+  background: repeating-linear-gradient(90deg, #fff1ae 0 27%, #9a6f41 27% 35%);
+  box-shadow: 0 0 25px 7px #ffdb7699;
+}
+
+.lighthouse-scene.lit .lighthouse-beam {
+  opacity: 0.62;
+  animation: lighthouse-sweep 1.2s ease-out both;
+}
+
+@keyframes lighthouse-sweep {
+  0% { opacity: 0; transform: translateY(-50%) rotate(18deg); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0.62; transform: translateY(-50%) rotate(-7deg); }
+}
+
+.lighthouse-title {
+  position: absolute;
+  inset: auto 0 7%;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font: normal clamp(25px, 6vw, 44px)/1.2 Sofia, cursive;
+}
+
+.lighthouse-title button {
+  padding: 0.22em 0.5em 0.32em;
+  border: 1px solid #ffffff65;
+  border-radius: 100px;
+  color: white;
+  background: #070c18ba;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lighthouse-title button:hover,
+.lighthouse-title button[aria-pressed="true"] {
+  border-color: var(--lighthouse-accent);
+  color: var(--lighthouse-accent);
+}
+
+.lighthouse-message {
+  position: absolute;
+  inset: 12% 5% auto auto;
+  z-index: 2;
+  max-width: 58%;
+  margin: 0;
+  color: #fff3cc;
+  text-align: right;
+  font: 600 clamp(19px, 4vw, 30px)/1.2 'Montserrat', Arial, sans-serif;
+  text-shadow: 0 2px 6px #071726, 0 0 16px #071726;
+  pointer-events: none;
+}
+
+.lighthouse-scene.lit .lighthouse-message {
+  animation: lighthouse-greeting 0.4s 0.75s both;
+}
+
+@keyframes lighthouse-greeting {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* кнопки сезонов */
+
+.lighthouse-seasons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lighthouse-seasons button {
+  padding: 8px 14px;
+  border: 1px solid #ffffff65;
+  border-radius: 10px;
+  background: #070c18ba;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lighthouse-seasons button:hover {
+  border-color: var(--lighthouse-accent);
+  color: var(--lighthouse-accent);
+}
+
+.lighthouse-seasons button[aria-pressed="true"] {
+  border-color: var(--lighthouse-accent);
+  background: var(--lighthouse-accent);
+  color: #070c18;
+}
+
+.lighthouse-music-error {
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lighthouse-scene.lit .lighthouse-beam,
+  .lighthouse-scene.lit .lighthouse-message { animation: none; }
 }
 
 /* Эссе */

@@ -3,6 +3,8 @@
 <head>
     <meta charset='utf-8'>
     <title>Стрельба по мишеням</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia&amp;display=swap">
     <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
     <script src="js/modules/Calculator/Calculator.js"></script>
     <script src="js/modules/Canvas/Canvas.js"></script>
@@ -14,22 +16,24 @@
     <script src='js/pages/MatrixPage.js'></script>
     <script src='js/pages/CalculatorPage.js'></script>
     <script src='js/pages/Graph2Dpage.js'></script>
+    <script src='js/pages/LighthousePage.js'></script>
     <script src='js/index.js'></script>
 </head>
 <body>
 
   <!-- инициализация вкладок -->
   <div class="tabs">
-    <div class="tab" data-content-id="esse">Эссе</div>
+    <div class="tab active" data-content-id="esse">Эссе</div>
     <div class="tab" data-content-id="target">Мишени</div>
     <div class="tab" data-content-id="matrixCalculator">Матрицы</div>
     <div class="tab" data-content-id="calculator">Калькулятор</div>
-    <div class="tab active" data-content-id="graph2D">Графика 2D</div>
+    <div class="tab" data-content-id="graph2D">Графика 2D</div>
+    <div class="tab" data-content-id="lighthouse">Маяк</div>
   </div>
 
   <div class="contents"> <!-- контенты -->
 
-    <div id="esse" class="content hide">    <!-- блок с эссе -->
+    <div id="esse" class="content">    <!-- блок с эссе -->
       <div class="card">
         <img src="https://sun9-86.userapi.com/s/v1/ig2/hiLiQZKzhxTnB51hg00OiyyBDKDtQkH6qs2_OVWxPE2rYw8ERYwSFbSePSXkC5S_7yK-x1gWUr-fuxUdc89GDwvd.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&cs=1920x0" alt="Аватар" class="avatar">
         <div class="name">Минликаев Глеб</div>
@@ -128,8 +132,9 @@
     </div>
 
     <!-- блок графика 2D -->
-    <div id="graph2D" class="content">
+    <div id="graph2D" class="content hide">
       <canvas id="canvas2D"></canvas>
+      <!-- кнопки выбора функции -->
       <div class="graph-functions" role="group" aria-label="Функция графика">
         <button type="button" class="graph-function active" data-function="sin" aria-pressed="true">sin</button>
         <button type="button" class="graph-function" data-function="cos" aria-pressed="false">cos</button>
@@ -137,6 +142,35 @@
         <button type="button" class="graph-function" data-function="cotg" aria-pressed="false">cotg</button>
       </div>
     </div>
+
+    <!-- блок с маяком и музыкой -->
+    <section id="lighthouse" class="content hide" aria-labelledby="lighthouse-title">
+      <p id="lighthouse-season" class="lighthouse-season"></p>
+      <div id="lighthouse-scene" class="lighthouse-scene">
+        <img id="lighthouse-image" class="lighthouse-image" alt="" width="480" height="480">
+        <!-- маяк на берегу -->
+        <div class="lighthouse-cliff" aria-hidden="true"></div>
+        <div class="lighthouse-tower" aria-hidden="true">
+          <div class="lighthouse-beam"></div>
+          <div class="lighthouse-lantern"></div>
+          <div class="lighthouse-shaft"></div>
+        </div>
+        <p id="lighthouse-message" class="lighthouse-message" aria-live="polite"></p>
+        <h1 id="lighthouse-title" class="lighthouse-title">
+          <button id="lighthouse-music-button" type="button" aria-label="Hello, World! — зажечь маяк и переключить музыку" aria-pressed="false">Hello, World!</button>
+        </h1>
+      </div>
+      <!-- автоматический и ручной выбор сезона -->
+      <div class="lighthouse-seasons" role="group" aria-label="Выбор сезона">
+        <button type="button" data-season="auto" aria-pressed="true">Авто</button>
+        <button type="button" data-season="winter" aria-pressed="false">Зима</button>
+        <button type="button" data-season="spring" aria-pressed="false">Весна</button>
+        <button type="button" data-season="summer" aria-pressed="false">Лето</button>
+        <button type="button" data-season="autumn" aria-pressed="false">Осень</button>
+      </div>
+      <p id="lighthouse-music-error" class="lighthouse-music-error" role="status"></p>
+      <audio id="lighthouse-music" preload="none" loop></audio>
+    </section>
 
   <!-- конец котентов -->
   </div>
